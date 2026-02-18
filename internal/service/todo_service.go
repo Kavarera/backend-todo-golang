@@ -51,10 +51,10 @@ func (s *TodoServer) CreateTodo(ctx context.Context, req *pb.CreateTodoRequest) 
 }
 
 func (s *TodoServer) GetTodo(ctx context.Context, req *pb.GetTodoRequest) (*pb.GetTodoResponse, error) {
-	m, err := s.repo.Crea(ctx, req.ID)
+	m, err := s.repo.GetTodo(ctx, req.Id)
 	if err != nil {
 		return nil, err
 	}
 
-	return &pb.GetTodoResponse(toProto(m)), nil
+	return &pb.GetTodoResponse{Todo: toProto(m)}, nil
 }
