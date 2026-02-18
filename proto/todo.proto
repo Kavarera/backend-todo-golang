@@ -1,0 +1,80 @@
+
+
+syntax="proto3";
+package  todo;
+import "google/api/annotations.proto";
+
+option go_package = "proto/pb;pb";
+
+message Todo {
+  string id=1;
+  string title=2;
+  string description = 3;
+  bool is_done=4;
+  bool is_archive = 5;
+}
+
+message CreateTodoRequest {
+  string title=1;
+  string description = 2;
+}
+
+message CreateTodoResponse {
+  Todo todo=1;
+}
+
+message GetTodoRequest {
+  string id=1;
+}
+
+message GetTodoResponse {
+  Todo todo = 1;
+}
+
+message UpdateTodoRequest { Todo todo = 1; }
+message UpdateTodoResponse { Todo todo = 1; }
+
+message DeleteTodoRequest { string id = 1; }
+message DeleteTodoResponse { bool ok = 1; }
+
+message ListTodosRequest { int32 limit = 1; int32 offset = 2; }
+message ListTodosResponse { repeated Todo todos = 1; }
+
+//TodoService provides CRUD operations for todo items.
+service TodoService{
+    //CreateTodo creates a new todo item.
+    rpc CreateTodo(CreateTodoRequest) returns (CreateTodoResponse) {
+    option (google.api.http) = {
+      post: "/v1/todos"
+      body: "*"
+    };
+  }
+
+  //get a single todo
+  rpc GetTodo(GetTodoRequest) returns (GetTodoResponse){
+    option (google.api.http) = {
+      get: "/v1/todos/{id}"
+    };
+  }
+
+  //Get list of todo
+  rpc ListTodos(ListTodosRequest) returns (ListTodosResponse){
+    option  (google.api.http)={
+        get: "/v1/todos"
+    };
+  }
+
+  //Update a todo
+  rpc UpdateTodo(UpdateTodoRequest) returns (UpdateTodoResponse){
+    option (google.api.http) = {
+      put: "/v1/todos"
+    };
+  }
+
+  //delete a todo
+  rpc DeleteTodo(DeleteTodoRequest) returns (DeleteTodoResponse){
+    option (google.api.http) = {
+      delete: "/v1/todo/{id}"
+    };
+  }
+}
